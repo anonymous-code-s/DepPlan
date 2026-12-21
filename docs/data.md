@@ -34,3 +34,8 @@ Dataset text and pretrained dependencies retain their original terms and are obt
 ## Answer review records
 
 [`data/annotations/answer_review/`](../data/annotations/answer_review/README.md) contains 180 saved method answers and their 540 judgments. Case IDs link question text, references and predictions to the individual decisions. Evaluator identities and versions are recorded separately, alongside the shared prompt, sampling manifest and pairwise agreement summaries.
+
+
+## Balanced interaction-round subset
+
+[`data/rounds/balanced_1000_ids.csv`](../data/rounds/balanced_1000_ids.csv) lists 3,000 development-set question IDs (1,000 per dataset) drawn by balanced stratified sampling with seed 2026: 500 `bridge` and 500 `comparison` questions from HotpotQA; 334 `2-hop`, 333 `3-hop`, and 333 `4-hop` questions from MuSiQue; and 250 questions per official type (`bridge_comparison`, `comparison`, `compositional`, `inference`) from 2WikiQA. Each row contains `dataset`, `stratum`, and `example_id` (formatted as `<dataset>:<raw_id>`, where `<raw_id>` joins to `_id` in HotpotQA/2WikiQA or `id` in MuSiQue).
