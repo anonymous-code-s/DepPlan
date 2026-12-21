@@ -58,7 +58,7 @@ The following guides describe each experiment's inputs, configuration and comman
 | Component ablations | [Seven ablation variants](docs/ablations.md), [per-seed results](results/ablations/README.md) |
 | Baseline reproduction | [Fourteen workflows, settings and prompts](baselines/README.md), [published-score comparison](baselines/results/published_comparison.csv) |
 | Parsing quality | [Smatch results and scoring](results/parsing_quality/README.md) |
-| Sensitivity and sub-question analysis | [Coverage thresholds, interaction rounds, retrieval top-k, sub-question quality and length](docs/experiments.md) |
+| Sensitivity and sub-question analysis | [Coverage thresholds, interaction rounds, retrieval top-k, sub-question quality and length](docs/experiments.md), [balanced subset IDs](data/rounds/balanced_1000_ids.csv) |
 | Plan quality and statistical comparisons | [Dependency metrics, intermediate-answer F1 and paired bootstrap](docs/plan_statistics.md) |
 | Computational cost | [Strategy selection](docs/selector_cost.md), [silver-label generation and classifier training](docs/experiments.md) |
 | Answer evaluation | [Selected answers, judgments and agreement summaries](data/annotations/answer_review/README.md) |
