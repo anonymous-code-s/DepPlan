@@ -18,15 +18,15 @@ Our experiments vary one component or setting while keeping the remaining config
 
 Prepare questions and cached AMRs as described in [reproduction.md](reproduction.md). `scripts/prepare_qa.py` retains official question types for HotpotQA and 2WikiQA and decomposition lengths for MuSiQue. `parse-amr --batch-size 4` preserves this metadata and records `raw_amr` and per-question `amr_seconds`; measured batch time is divided by its actual question count. This includes parsing and graph decoding, excluding model loading and output serialization. The graph file and measured parsing costs are reused across seeds.
 
-To create one fixed, proportionally stratified set of 1,000 questions per dataset:
+To create one fixed, balanced stratified set of 1,000 questions per dataset:
 
 ```bash
 python -m depplan.experiments.sampling \
   --input outputs/hotpot_graphs.jsonl outputs/musique_graphs.jsonl outputs/2wiki_graphs.jsonl \
-  --per-dataset 1000 --seed 2026 --output outputs/rounds_cohort
+  --per-dataset 1000 --allocation balanced --seed 2026 --output outputs/rounds_cohort
 ```
 
-Sampling uses official question types for HotpotQA/2WikiQA and 2/3/4-hop strata for MuSiQue. Largest-remainder allocation preserves the requested sample size. The output contains `questions.jsonl` and an ID-level `manifest.json`. Reuse that question file for all conditions and decoding seeds. To reproduce a particular run, use its saved question IDs. Sampling and decoding seeds are separate settings.
+Sampling uses official question types for HotpotQA/2WikiQA and 2/3/4-hop strata for MuSiQue. Balanced allocation draws equal or nearly equal quotas per stratum: 500 per type on HotpotQA, 250 per type on 2WikiQA, and 334 two-hop, 333 three-hop, and 333 four-hop questions on MuSiQue (passing `--allocation proportional` switches to largest-remainder proportional allocation). A 3,000-question balanced subset ID manifest generated is provided in [`data/rounds/balanced_1000_ids.csv`](../data/rounds/balanced_1000_ids.csv). The output contains `questions.jsonl` and an ID-level `manifest.json`. Reuse that question file for all conditions and decoding seeds. To reproduce a particular run, use its saved question IDs. Sampling and decoding seeds are separate settings.
 
 ## Coverage threshold sensitivity
 
